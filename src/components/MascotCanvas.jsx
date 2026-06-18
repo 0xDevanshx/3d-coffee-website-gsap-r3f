@@ -1,5 +1,5 @@
 import React, { useRef, useMemo, useEffect, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, PerformanceMonitor, AdaptiveDpr, AdaptiveEvents, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { scrollState } from '../store/scrollState';
@@ -32,6 +32,7 @@ function CoffeeCup() {
   const group = useRef();
   const { scene } = useGLTF('/catoon_coffe.glb');
   const { center, scale: fitScale } = useAutoFit(scene);
+  const { size } = useThree();
 
   useEffect(() => {
     scene.traverse((child) => {
@@ -45,15 +46,21 @@ function CoffeeCup() {
     });
   }, [scene]);
 
-  const curve = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 0, 0),
-    new THREE.Vector3(2.2, -0.5, -1),
-    new THREE.Vector3(-2.2, -1, -2),
-    new THREE.Vector3(2.2, 0.5, -1),
-    new THREE.Vector3(-2.2, 1, 0),
-    new THREE.Vector3(0, -0.5, 0),
-    new THREE.Vector3(0, -2, 0)
-  ]), []);
+  const curve = useMemo(() => {
+    const isMobile = size.width < 768;
+    const maxX = isMobile ? 0.6 : 2.2;
+    const yShift = isMobile ? 1.2 : 0;
+
+    return new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, yShift, 0),
+      new THREE.Vector3(maxX, yShift - 0.5, -1),
+      new THREE.Vector3(-maxX, yShift - 1, -2),
+      new THREE.Vector3(maxX, yShift + 0.5, -1),
+      new THREE.Vector3(-maxX, yShift + 1, 0),
+      new THREE.Vector3(0, yShift - 0.5, 0),
+      new THREE.Vector3(0, -2, 0)
+    ]);
+  }, [size.width]);
 
   useFrame((state) => {
     if (!group.current) return;

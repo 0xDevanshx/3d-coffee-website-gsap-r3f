@@ -28,3 +28,52 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+/* Responsive utilities for Fact Cards */
+@layer components {
+  .fact-card-wrapper {
+    position: relative;
+    z-index: 1;
+    width: min(480px, 90vw);
+    padding: 2.5rem;
+    background: rgba(255,251,245,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(42,10,8,0.10);
+    box-shadow: 0 12px 40px rgba(42,10,8,0.14);
+    pointer-events: auto;
+    transition: margin 0.3s ease;
+  }
+
+  /* Desktop layouts */
+  @media (min-width: 768px) {
+    .fact-card-right {
+      margin: 0 6% 0 auto;
+    }
+    .fact-card-left {
+      margin: 0 auto 0 6%;
+    }
+  }
+
+  /* Mobile layouts */
+  @media (max-width: 767px) {
+    .fact-card-wrapper {
+      margin: 0 auto !important;
+      padding: 1.5rem 1.5rem 2rem;
+    }
+    .fact-section-container {
+      align-items: flex-end !important;
+      padding-bottom: 8vh;
+    }
+    .fact-giant-number {
+      top: 20% !important;
+      transform: translateY(0) !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      text-align: center;
+      width: 100%;
+    }
+  }
+}

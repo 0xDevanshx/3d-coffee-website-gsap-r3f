@@ -13,6 +13,7 @@ export default function FactSection({ number, text, alignRight = false, sectionI
   return (
     <section
       id={sectionId}
+      className="fact-section-container"
       style={{
         position: 'relative',
         width: '100%',
@@ -25,7 +26,9 @@ export default function FactSection({ number, text, alignRight = false, sectionI
       }}
     >
       
-      <div style={{
+      <div 
+        className="fact-giant-number"
+        style={{
         position: 'absolute',
         top: '50%',
         [alignRight ? 'right' : 'left']: '2rem',
@@ -46,20 +49,16 @@ export default function FactSection({ number, text, alignRight = false, sectionI
 
       
       <div
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          width: 'min(480px, 90vw)',
-          margin: alignRight ? '0 6% 0 auto' : '0 auto 0 6%',
-          padding: '2.5rem',
-          background: 'rgba(255,251,245,0.92)',       
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          borderRadius: 20,
-          border: `1px solid rgba(42,10,8,0.10)`,
-          boxShadow: `0 12px 40px rgba(42,10,8,0.14)`,
-          pointerEvents: 'auto',
+        className={`fact-card-wrapper ${alignRight ? 'fact-card-right' : 'fact-card-left'}`}
+        onMouseEnter={e => {
+          e.currentTarget.style.transform = 'translateY(-8px)';
+          e.currentTarget.style.boxShadow = '0 20px 50px rgba(42,10,8,0.2)';
         }}
+        onMouseLeave={e => {
+          e.currentTarget.style.transform = 'translateY(0)';
+          e.currentTarget.style.boxShadow = '0 12px 40px rgba(42,10,8,0.14)';
+        }}
+        style={{ transition: 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)' }}
       >
         
         <span style={{

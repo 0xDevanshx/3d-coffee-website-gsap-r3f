@@ -15,13 +15,19 @@ export default function Footer() {
       zIndex: 20,
       width: '100%',
       padding: '6rem 2rem 3.5rem',
-      background: `linear-gradient(to bottom, ${t.cream}, #b99577)`,
+      background: `linear-gradient(to bottom, ${t.cream}, #c69f81)`,
       borderTop: `1px solid rgba(42,10,8,0.12)`,
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
       gap: '1rem',
+      overflow: 'hidden',
     }}>
+      {/* Subtle Noise Texture Overlay */}
+      <div style={{
+        position: 'absolute', inset: 0, opacity: 0.05, pointerEvents: 'none',
+        backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")',
+      }} />
       
       <button
         id="order-ahead-btn"
@@ -53,15 +59,17 @@ export default function Footer() {
 
       
       <div style={{
-        marginTop: '2.5rem',
+        marginTop: '3.5rem',
         fontFamily: '"Space Mono", monospace',
-        fontSize: '0.75rem',
+        fontSize: '0.8rem',
         color: t.ink,
         textAlign: 'center',
         lineHeight: 2.2,
         letterSpacing: '0.05em',
+        position: 'relative', // so it sits above noise
+        zIndex: 1,
       }}>
-        <p style={{ fontWeight: 700, fontSize: '0.85rem', marginBottom: 4 }}>
+        <p style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: 6, color: '#1C0604' }}>
           Evergreen Dining Cafe & Restaurant
         </p>
         <p>First Floor, Near BHU Hyderabad Gate</p>

@@ -5,6 +5,8 @@ import Lenis from 'lenis';
 import Hero from './components/Hero';
 import FactSection from './components/FactSection';
 import Footer from './components/Footer';
+import Header from './components/Header';
+import Preloader from './components/Preloader';
 import { scrollState } from './store/scrollState';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -78,6 +80,9 @@ function App() {
       ref={containerRef}
       style={{ position: 'relative', width: '100%', minHeight: '100vh', overflowX: 'hidden' }}
     >
+      <Preloader />
+      <Header />
+      
       <div
         style={{
           position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0,
