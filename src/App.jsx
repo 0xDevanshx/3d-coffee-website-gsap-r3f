@@ -35,6 +35,12 @@ function App() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    // Force scroll to top on reload so preloader animation starts correctly
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
