@@ -5,7 +5,6 @@ import Lenis from 'lenis';
 import Hero from './components/Hero';
 import FactSection from './components/FactSection';
 import Footer from './components/Footer';
-import Header from './components/Header';
 import Preloader from './components/Preloader';
 import { scrollState } from './store/scrollState';
 
@@ -43,7 +42,9 @@ function App() {
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smooth: true,
+      smoothWheel: true,
+      smoothTouch: false,
+      touchMultiplier: 2,
     });
 
     lenis.on('scroll', (e) => {
@@ -81,7 +82,6 @@ function App() {
       style={{ position: 'relative', width: '100%', minHeight: '100vh', overflowX: 'hidden' }}
     >
       <Preloader />
-      <Header />
       
       <div
         style={{

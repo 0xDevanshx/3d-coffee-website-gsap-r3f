@@ -1,6 +1,6 @@
 import React, { useRef, useMemo, useEffect, Suspense } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useGLTF, PerformanceMonitor, AdaptiveDpr, AdaptiveEvents, Environment } from '@react-three/drei';
+import { useGLTF, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { scrollState } from '../store/scrollState';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -130,21 +130,20 @@ function WebGLFallback() {
 export default function MascotCanvas() {
   if (!isWebGLAvailable()) return <WebGLFallback />;
 
+  // Cap mobile devices to 1x pixel ratio strictly to ensure smooth 60fps
+  const isMobile = window.innerWidth < 768;
+  const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+
   return (
     <ErrorBoundary fallback={<WebGLFallback />}>
       <Suspense fallback={<CanvasFallback />}>
         <Canvas
-          dpr={[1, 2]}
+          dpr={dpr}
           frameloop="always"
           camera={{ position: [0, 0, 10], fov: 40 }}
           style={{ position: 'absolute', inset: 0 }}
-          gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}
+          gl={{ powerPreference: 'high-performance', antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}
         >
-          <PerformanceMonitor>
-            <AdaptiveDpr pixelated />
-            <AdaptiveEvents />
-          </PerformanceMonitor>
-
           <Environment preset="studio" />
 
           <ambientLight intensity={0.6} />
