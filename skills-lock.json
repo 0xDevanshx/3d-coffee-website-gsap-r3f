@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "3d-web-experience": {
+      "source": "Dokhacgiakhoa/antigravity-ide",
+      "sourceType": "github",
+      "skillPath": ".agent/skills/3d-web-experience/SKILL.md",
+      "computedHash": "506ba25d95343a846d35965ecfd9c3e379458e7ecd97b008c029bc9acdae788d"
+    }
+  }
+}

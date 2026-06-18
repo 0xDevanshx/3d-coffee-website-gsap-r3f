@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap');
+
+@theme {
+  --color-cream: #D4B49D;
+  --color-cup-white: #FFFBF5;
+  --color-cup-coral: #EF8D67;
+  --color-lid-maroon: #6E3A3D;
+  --color-ink: #4A1410;
+  --color-blush: #E8959A;
+
+  --font-display: "Fraunces Variable", serif;
+  --font-sans: "General Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --radius-soft: 1.25rem;
+
+  --shadow-soft: 0 8px 30px rgba(74, 20, 16, 0.1);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
